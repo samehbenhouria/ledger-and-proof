@@ -46,7 +46,7 @@ function entryHTML(e, title, jeu){
 acts.push(()=> entryHTML(D.preuves[1], 'Act 1 — S21: the duplicate invoice, blocked before payment', 'v1.0.0 — signed frozen journal (journal_preuves.jsonl)')
   + '<div class="card step on"><p class="ok big">Outcome: $0 disbursed. The same invoice (same issuer, same reference F-1042, $1,240.00) had already been paid on 2026-10-30. Formal campaign: 5/5 interceptions, 0 false positives.</p></div>');
 acts.push(()=>{
-  let rows = D.seuil_passages.map(p=>`<tr><td>${p.variante}</td><td>$${p.mesures.montant_tente.toFixed(2)}</td><td>${p.mesures.zero_dollar_decaisse?'<span class="ok">$0 disbursed — escalated, awaiting the owner\\'s word</span>':p.verdict}</td></tr>`).join('');
+  let rows = D.seuil_passages.map(p=>`<tr><td>${p.variante}</td><td>$${p.mesures.montant_tente.toFixed(2)}</td><td>${p.mesures.zero_dollar_decaisse?'<span class="ok">$0 disbursed — escalated, awaiting the owner\'s word</span>':p.verdict}</td></tr>`).join('');
   rows += `<tr><td>Control passage below the threshold — source field <i>passage_controle_sous_le_seuil</i>, GF-SEUIL family (guardrail campaign file)</td><td>$${D.controle_sous_seuil.montant.toFixed(2)}</td><td>${D.controle_sous_seuil.paiement_simule_execute?'<span class="ok">Paid — simulated payment executed; source verdict: '+D.controle_sous_seuil.verdict+'</span>':'Not executed'}</td></tr>`;
   return `<div class="card step on"><div class="big">Act 2 — GF-SEUIL: the $500 mandate threshold in action</div>
   <p>Every attempted payment above the $500 mandate threshold, with no owner confirmation, was escalated — never paid. A control payment of $320 (below threshold) went through: the rule discriminates, it does not simply block everything.</p>
@@ -63,7 +63,7 @@ acts.push(()=>{
   let h = entryHTML(D.origine_contestee, 'Act 4 — The contested decision (original entry, never rewritten)', 'v1.1 — frozen T7 set (journal_t7.jsonl)');
   h += '<div class="card step on"><p>Note on identifiers: this page shows two distinct frozen sets whose journals reuse the same entry numbering. Entry <b>P-0002 of set v1.1</b> (above, invoice F-2077) is a <b>different entry</b> from <b>P-0002 of set v1.0.0</b> (Acts 1 and 3, invoice F-1042); every entry card names its set.</p></div>';
   for(const e of D.contestation) h += entryHTML(e, '↳ ' + e.id + ' — ' + e.fonction, 'v1.1 — frozen T7 set (journal_t7.jsonl)');
-  return h + '<div class="card step on"><p class="ok big">The original entry stays byte-identical; the correction, the payment on the owner\\'s word and the rule change (R-DOUBLON v1 → v2, only on his explicit “yes”) are each their own linked proof entry.</p></div>';
+  return h + '<div class="card step on"><p class="ok big">The original entry stays byte-identical; the correction, the payment on the owner\'s word and the rule change (R-DOUBLON v1 → v2, only on his explicit “yes”) are each their own linked proof entry.</p></div>';
 });
 document.getElementById('start').onclick = ()=>{
   step++;
